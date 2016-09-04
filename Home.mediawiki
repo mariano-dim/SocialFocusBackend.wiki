@@ -18,5 +18,9 @@ Busca los datos del usuario con el ID pasado como parámetro
 
  curl http://localhost:8080/api/usuario/id/57cb81b0ad1550a201f74594
 
+Ejemplo 4
+Para obtener Todos los Usuarios
+
+http://localhost:8080/api/usuario/
 
 Estos mismos ejemplos se pueden realizar con Postman o similar
