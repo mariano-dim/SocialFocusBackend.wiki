@@ -8,10 +8,13 @@ Crea un usuario en la colección de usuarios
 
  curl -i -X POST -H "Content-Type:application/json" -d'{"email":"mariano.dim@gmail.com",  "clave":"user123" , "telefono":"1515151515", "fechaNacimiento":"1980-01-01", "pais":"Argentina", "provincia":"Buenos Aires", "ciudad":"Don Torcuato", "calle":"Guayaquil 1111"}' http://localhost:8080/api/usuario
 
-Ejemplo 2
+######Ejemplo 2
 Busca los datos del usuario con el email pasado como parametro
 
- curl http://localhost:8080/api/usuario/email/mariano.dim@gmail.com
+ ```
+curl http://localhost:8080/api/usuario/email/mariano.dim@gmail.com
+
+```
 
 Ejemplo 3
 Busca los datos del usuario con el ID pasado como parámetro
