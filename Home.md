@@ -2,6 +2,13 @@ Welcome to the SocialFocusBackend wiki!
 
 Aquí vamos a ir poniendo los ejemplos para trabajar con los servicios del backend, entre otras cosas
 
+Para conocer el estado de la aplicación springboot, se utiliza un Actuator, el mismo provee de algunos endpoint para consultar, por ejemplo:
+ 
+ http://localhost:8080/health
+
+retorna la salud de la aplicación
+
+{"status":"UP","diskSpace":{"status":"UP","total":732865490944,"free":206635798528,"threshold":10485760},"mongo":{"status":"UP","version":"3.2.4"}}
 
 Ejemplo 1
 Crea un usuario en la colección de usuarios
