@@ -11,12 +11,12 @@ Crea un usuario en la colección de usuarios
 Ejemplo 2
 Busca los datos del usuario con el email pasado como parametro
 
-curl http://localhost:8080/api/usuario/email/mariano.dim@gmail.com
+ curl http://localhost:8080/api/usuario/email/mariano.dim@gmail.com
 
 Ejemplo 3
 Busca los datos del usuario con el ID pasado como parámetro
 
-curl http://localhost:8080/api/usuario/id/57cb81b0ad1550a201f74594
+ curl http://localhost:8080/api/usuario/id/57cb81b0ad1550a201f74594
 
 
 Estos mismos ejemplos se pueden realizar con Postman o similar
