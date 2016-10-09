@@ -44,4 +44,12 @@ http://localhost:8080/api/usuario/token/twitter/email/emii.corsaro@gmail.com?soc
 Esto retornará el token asociado a la red social Twitter para el usuario mencionado.
 {"id":"1","creationDate":1475957906609,"modDate":1475957907134,"email":"emii.corsaro@gmail.com","socialnetwork":"Twitter","token":"asdadasdasd","secret":"aksdaskdnasdasdsad"}
 
+Servicios de Twitter
+
+Obtener Timeline de un usuario que vinculó su red social Twitter a Social Focus
+http://localhost:8080/api/tweets/email/emii.corsaro@gmail.com
+
+Obtener Timeline de un "amigo" del usuario que vinculó su red social Twitter a Social Focus
+http://localhost:8080/api/tweets/UserTimeline/<Usuario amigo>?email=emii.corsaro@gmail.com
+
 Estos mismos ejemplos se pueden realizar con Postman o similar
