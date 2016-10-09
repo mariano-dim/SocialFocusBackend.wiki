@@ -33,4 +33,15 @@ Para obtener Todos los Usuarios
 
  curl http://localhost:8080/api/usuario/
 
+Servicio de Tokens
+
+Grabar un Token
+curl -i -X POST -H "Content-Type:application/json" -d'{"id":"1","email":"emii.corsaro@gmail.com","socialnetwork":"Twitter","token":"asdadasdasd","secret":"aksdaskdnasdasdsad"}' http://localhost:8080/api/usuario/push
+
+Obtener un Token de una Red Social especifica
+http://localhost:8080/api/usuario/token/twitter/email/emii.corsaro@gmail.com?socialnetwork=Twitter
+
+Esto retornará el token asociado a la red social Twitter para el usuario mencionado.
+{"id":"1","creationDate":1475957906609,"modDate":1475957907134,"email":"emii.corsaro@gmail.com","socialnetwork":"Twitter","token":"asdadasdasd","secret":"aksdaskdnasdasdsad"}
+
 Estos mismos ejemplos se pueden realizar con Postman o similar
