@@ -1,5 +1,8 @@
 Welcome to the SocialFocusBackend wiki!
 
+[API Tree](https://drive.google.com/file/d/0B0wm8odD-mBgSGJyMlFQcjlwSGM/view?usp=sharing)
+![API Tree](http://i.imgur.com/6erIDLc.png)
+
 Aquí vamos a ir poniendo los ejemplos para trabajar con los servicios del backend, entre otras cosas
 
 Para conocer el estado de la aplicación springboot, se utiliza un Actuator, el mismo provee de algunos endpoint para consultar, por ejemplo:
