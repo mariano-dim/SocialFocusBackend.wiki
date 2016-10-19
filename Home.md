@@ -1,7 +1,55 @@
 Welcome to the SocialFocusBackend wiki!
 
-[API Tree](https://drive.google.com/file/d/0B0wm8odD-mBgSGJyMlFQcjlwSGM/view?usp=sharing)
+Aquí vamos a ir poniendo los ejemplos para trabajar con los servicios del backend, entre otras cosas
 
-https://www.draw.io/?chrome=0&lightbox=1&edit=https%3A%2F%2Fwww.draw.io%2F%23G0B0wm8odD-mBgSGJyMlFQcjlwSGM&nav=1#G0B0wm8odD-mBgSGJyMlFQcjlwSGM
+Para conocer el estado de la aplicación springboot, se utiliza un Actuator, el mismo provee de algunos endpoint para consultar, por ejemplo:
+ 
+ http://localhost:8080/health
 
-![API Tree](http://i.imgur.com/6erIDLc.png)
+retorna la salud de la aplicación
+
+{"status":"UP","diskSpace":{"status":"UP","total":732865490944,"free":206635798528,"threshold":10485760},"mongo":{"status":"UP","version":"3.2.4"}}
+
+Ejemplo 1
+Crea un usuario en la colección de usuarios
+
+ curl -i -X POST -H "Content-Type:application/json" -d'{"email":"mariano.dim@gmail.com",  "clave":"user123" , "telefono":"1515151515", "fechaNacimiento":"1980-01-01", "pais":"Argentina", "provincia":"Buenos Aires", "ciudad":"Don Torcuato", "calle":"Guayaquil 1111"}' http://localhost:8080/api/usuario
+
+######Ejemplo 2
+Busca los datos del usuario con el email pasado como parametro
+
+ ```
+curl http://localhost:8080/api/usuario/email/mariano.dim@gmail.com
+
+```
+
+Ejemplo 3
+Busca los datos del usuario con el ID pasado como parámetro
+
+ curl http://localhost:8080/api/usuario/id/57cb81b0ad1550a201f74594
+
+Ejemplo 4
+Para obtener Todos los Usuarios
+
+ curl http://localhost:8080/api/usuario/
+
+Servicio de Tokens
+
+Grabar un Token
+curl -i -X POST -H "Content-Type:application/json" -d'{"id":"1","email":"emii.corsaro@gmail.com","socialnetwork":"Twitter","token":"asdadasdasd","secret":"aksdaskdnasdasdsad"}' http://localhost:8080/api/usuario/push
+
+Obtener un Token de una Red Social especifica
+http://localhost:8080/api/usuario/token/twitter/email/emii.corsaro@gmail.com?socialnetwork=Twitter
+
+Esto retornará el token asociado a la red social Twitter para el usuario mencionado.
+{"id":"1","creationDate":1475957906609,"modDate":1475957907134,"email":"emii.corsaro@gmail.com","socialnetwork":"Twitter","token":"asdadasdasd","secret":"aksdaskdnasdasdsad"}
+
+Servicios de Twitter
+
+Obtener Timeline de un usuario que vinculó su red social Twitter a Social Focus
+http://localhost:8080/api/tweets/email/emii.corsaro@gmail.com
+
+Obtener Timeline de un "amigo" del usuario que vinculó su red social Twitter a Social Focus
+http://localhost:8080/api/tweets/UserTimeline/<Usuario amigo>?email=emii.corsaro@gmail.com
+
+Estos mismos ejemplos se pueden realizar con Postman o similar
