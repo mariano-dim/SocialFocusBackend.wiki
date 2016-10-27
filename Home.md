@@ -3,13 +3,16 @@ Welcome to the SocialFocusBackend wiki!
 [API Tree](https://drive.google.com/file/d/0B0wm8odD-mBgSGJyMlFQcjlwSGM/view?usp=sharing)
 ![API Tree](http://i.imgur.com/6erIDLc.png)
 
-Aquí vamos a ir poniendo los ejemplos para trabajar con los servicios del backend, entre otras cosas
-
 Para conocer el estado de la aplicación springboot, se utiliza un Actuator, el mismo provee de algunos endpoint para consultar, por ejemplo:
  
- http://localhost:8080/health
+ Salud de la aplicación: http://localhost:8080/health
 
-retorna la salud de la aplicación
+Login:Acceder a algun recurso (el / no funciona tira 404)
+1) entrar a algun recurso por ej: http://localhost:8080/connect/twitter
+2) Si no encuentra cookie, nos manda al login http://localhost:8080/login
+3) Loguearse con "user" y "password" (actualmente hardcodeado; en el proximo commit voy a integrar con mongodb)
+4) Para probar la funcionalidad de la libreria spring social: http://localhost:8080/connect/twitter .
+5) De ahi te va llevando.
 
 {"status":"UP","diskSpace":{"status":"UP","total":732865490944,"free":206635798528,"threshold":10485760},"mongo":{"status":"UP","version":"3.2.4"}}
 
