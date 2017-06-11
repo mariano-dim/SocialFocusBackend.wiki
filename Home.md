@@ -59,3 +59,17 @@ Obtener Timeline de un "amigo" del usuario que vinculó su red social Twitter a 
 http://localhost:8080/api/tweets/UserTimeline/<Usuario amigo>?email=emii.corsaro@gmail.com
 
 Estos mismos ejemplos se pueden realizar con Postman o similar
+
+
+Modificar una clave pasando como parametro un email y la nueva clave
+--------------------------------------------------------------------
+Ejemplo
+--------
+
+curl -i -X PATCH -H "Content-Type:application/json" -d'{"email":"mariano.dim@gmail.com", "clave":"user123"}' http://localhost:8080/api/usuario/email/modify/mariano.dim@gmail.com
+
+
+
+
+
+
