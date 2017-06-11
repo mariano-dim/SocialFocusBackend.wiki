@@ -68,6 +68,7 @@ Ejemplo
 1) Primero se debe levantar el FakeEmail
 
 cd fakeemail
+<br>
 java -jar fakeSMTP-2.0.jar -o . -p 2525
 
 
