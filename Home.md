@@ -65,7 +65,13 @@ Modificar una clave pasando como parametro un email y la nueva clave
 --------------------------------------------------------------------
 Ejemplo
 --------
+1) Primero se debe levantar el FakeEmail
 
+cd fakeemail
+java -jar fakeSMTP-2.0.jar -o . -p 2525
+
+
+2) Para ejecutar el servicio de cambio de clave
 curl -i -X PATCH -H "Content-Type:application/json" -d'{"email":"mariano.dim@gmail.com", "clave":"user123"}' http://localhost:8080/api/usuario/email/modify/mariano.dim@gmail.com
 
 
