@@ -72,7 +72,19 @@ cd fakeemail
 java -jar fakeSMTP-2.0.jar -o . -p 2525
 
 
-2) Para ejecutar el servicio de cambio de clave
+2) Para ejecutar el servicio que envia email con token/link al usuario
+<br>
+
+curl -i -X POST -H "Content-Type:application/json" http://localhost:8080/api/usuario//token/email/mariano.dim@gmail.com
+<br>
+
+Este servicio retorna un JSON, como el siguiente:
+<br>
+
+{"id":"594f76ed4146213cb622c0fb","tokenEmail":"mariano.dim@gmail.com","token":"f624baca-2bef-4798-a4ba-ca2bef079878","tokenEnabled":true,"tokenExpiration":1498466413762}
+
+3) Para ejecutar el servicio de cambio de clave
+Se debe indicar un token valido, que es retornado por el servicio anterior
 
 curl -i -X PATCH -H "Content-Type:application/json" -d'{"email":"mariano.dim@gmail.com", "clave":"user123"}' 
 http://localhost:8080/api/usuario/email/mariano.dim@gmail.com/token/0b1a4f7a-4b02-4bbf-9a4f-7a4b02dbbf41
@@ -93,18 +105,6 @@ Cambia la clave del usuario y envia un email avisandole al mismo que se ha cambi
 Este servicio retorna un JSON como el siguiente:
 <br>
 {"id":"57f054c599ff9597a3885f72","email":"mariano.dim@gmail.com","clave":"user123","creationDate":1475368133444,"telefono":"1515151515","fechaNacimiento":315532800000,"pais":"Argentina","provincia":"Buenos Aires","ciudad":"Don Torcuato","calle":"Guayaquil 1111"}
-
-3) Para ejecutar el servicio que envia email con token/link al usuario
-<br>
-
-curl -i -X POST -H "Content-Type:application/json" http://localhost:8080/api/usuario//token/email/mariano.dim@gmail.com
-<br>
-
-Este servicio retorna un JSON, como el siguiente:
-<br>
-
-{"id":"594f76ed4146213cb622c0fb","tokenEmail":"mariano.dim@gmail.com","token":"f624baca-2bef-4798-a4ba-ca2bef079878","tokenEnabled":true,"tokenExpiration":1498466413762}
-
 
 
 Caso de uso implementado para recuperar la clave del usuario SocialFocus
