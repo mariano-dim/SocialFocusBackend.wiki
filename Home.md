@@ -88,11 +88,13 @@ Retorna una exception InvalidTokenException
 Si el token corresponde con el usuario y es valido
 Cambia la clave del usuario y envia un email avisandole al mismo que se ha cambiado la clave
 
-
-
 3) Para ejecutar el servicio que envia email con token/link al usuario
-
-
+<br>
+curl -i -X POST -H "Content-Type:application/json" http://localhost:8080/api/usuario//token/email/mariano.dim@gmail.com
+<br>
+Este servicio retorna un JSON, como el siguiente:
+<br>
+{"id":"594f76ed4146213cb622c0fb","tokenEmail":"mariano.dim@gmail.com","token":"f624baca-2bef-4798-a4ba-ca2bef079878","tokenEnabled":true,"tokenExpiration":1498466413762}
 
 
 
