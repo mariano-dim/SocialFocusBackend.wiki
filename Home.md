@@ -76,12 +76,15 @@ java -jar fakeSMTP-2.0.jar -o . -p 2525
 
 curl -i -X PATCH -H "Content-Type:application/json" -d'{"email":"mariano.dim@gmail.com", "clave":"user123"}' 
 http://localhost:8080/api/usuario/email/mariano.dim@gmail.com/token/0b1a4f7a-4b02-4bbf-9a4f-7a4b02dbbf41
-
+<br>
 Si el token no es valido:
+<br>
 -->   Porque no existe en la BD
+<br>
 -->   Porque expiro
+<br>
 Retorna una exception InvalidTokenException
-
+<br>
 Si el token corresponde con el usuario y es valido
 Cambia la clave del usuario y envia un email avisandole al mismo que se ha cambiado la clave
 
