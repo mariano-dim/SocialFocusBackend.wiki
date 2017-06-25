@@ -86,7 +86,7 @@ Este servicio retorna un JSON, como el siguiente:
 3) Para ejecutar el servicio de cambio de clave
 Se debe indicar un token valido, que es retornado por el servicio anterior
 
-curl -i -X PATCH -H "Content-Type:application/json" -d'{"email":"mariano.dim@gmail.com", "clave":"user123"}' 
+curl -i -X POST -H "Content-Type:application/json" -d'{"email":"mariano.dim@gmail.com", "clave":"user123"}' 
 http://localhost:8080/api/usuario/email/mariano.dim@gmail.com/token/0b1a4f7a-4b02-4bbf-9a4f-7a4b02dbbf41
 <br>
 Si el token no es valido:
