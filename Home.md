@@ -76,7 +76,15 @@ java -jar fakeSMTP-2.0.jar -o . -p 2525
 curl -i -X PATCH -H "Content-Type:application/json" -d'{"email":"mariano.dim@gmail.com", "clave":"user123"}' http://localhost:8080/api/usuario/email/modify/mariano.dim@gmail.com
 
 
+Caso de uso implementado para recuperar la clave del usuario SocialFocus
+------------------------------------------------------------------------
 
+1) User clicks the forgot password link.
+2) In the forgot password page, system prompts the user to enter the email address he/she has registered in to the system.
+3) An email which contains a link to reset the password is sent to the given email address in step above.
+4) User clicks the link and he/she get redirected to a page(reset password) where user can enter his new password.
+5) In Reset Password page, the field "email address" is filled automatically and it cannot be changed.
+6) Then user enter his new password and the field related to the email address in the database is updated.
 
 
 
