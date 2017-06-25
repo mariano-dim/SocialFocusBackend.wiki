@@ -73,7 +73,24 @@ java -jar fakeSMTP-2.0.jar -o . -p 2525
 
 
 2) Para ejecutar el servicio de cambio de clave
-curl -i -X PATCH -H "Content-Type:application/json" -d'{"email":"mariano.dim@gmail.com", "clave":"user123"}' http://localhost:8080/api/usuario/email/modify/mariano.dim@gmail.com
+
+curl -i -X PATCH -H "Content-Type:application/json" -d'{"email":"mariano.dim@gmail.com", "clave":"user123"}' 
+http://localhost:8080/api/usuario/email/mariano.dim@gmail.com/token/0b1a4f7a-4b02-4bbf-9a4f-7a4b02dbbf41
+
+Si el token no es valido:
+-->   Porque no existe en la BD
+-->   Porque expiro
+Retorna una exception InvalidTokenException
+
+Si el token corresponde con el usuario y es valido
+Cambia la clave del usuario y envia un email avisandole al mismo que se ha cambiado la clave
+
+
+
+3) Para ejecutar el servicio que envia email con token/link al usuario
+
+
+
 
 
 Caso de uso implementado para recuperar la clave del usuario SocialFocus
