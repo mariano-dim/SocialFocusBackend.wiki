@@ -99,11 +99,14 @@ Si el token no es valido:
 Retorna una exception InvalidTokenException
 
 <br>
+
 Si el token corresponde con el usuario y es valido
 Cambia la clave del usuario y envia un email avisandole al mismo que se ha cambiado la clave
 <br>
+
 Este servicio retorna un JSON como el siguiente:
 <br>
+
 {"id":"57f054c599ff9597a3885f72","email":"mariano.dim@gmail.com","clave":"user123","creationDate":1475368133444,"telefono":"1515151515","fechaNacimiento":315532800000,"pais":"Argentina","provincia":"Buenos Aires","ciudad":"Don Torcuato","calle":"Guayaquil 1111"}
 
 
