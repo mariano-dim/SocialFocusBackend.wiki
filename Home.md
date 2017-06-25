@@ -93,7 +93,7 @@ Si el token no es valido:
 <br>
 -->   Porque no existe en la BD
 <br>
--->   Porque expiro
+-->   Porque expiro, por defecto cuando se genera el token, la fecha de expiracion es HOY mas un dia
 <br>
 
 Retorna una exception InvalidTokenException
